@@ -1,26 +1,43 @@
 import { createFileRoute } from "@tanstack/react-router";
+import PromoBar from "@/components/PromoBar";
+import Navbar from "@/components/Navbar";
+import Hero from "@/components/Hero";
+import CategorySlider from "@/components/CategorySlider";
+import Gallery from "@/components/Gallery";
+import TrendingGrid from "@/components/TrendingGrid";
+import Footer from "@/components/Footer";
 
 export const Route = createFileRoute("/")({
   component: Index,
+  head: () => ({
+    meta: [
+      { title: "Zyentic — Considered Luxury, Quietly Made" },
+      {
+        name: "description",
+        content:
+          "Zyentic is a maison of considered objects: luxury pret, formals, fabrics and home — crafted in small editions for a slower wardrobe.",
+      },
+      { property: "og:title", content: "Zyentic — Considered Luxury, Quietly Made" },
+      {
+        property: "og:description",
+        content: "A maison of considered objects. Crafted in small editions.",
+      },
+    ],
+  }),
 });
 
-// IMPORTANT: Replace this placeholder. For sites with multiple pages (About, Services, Contact, etc.),
-// create separate route files (about.tsx, services.tsx, contact.tsx) — don't put all pages in this file.
-function PlaceholderIndex() {
+function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <PromoBar />
+      <Navbar />
+      <main>
+        <Hero />
+        <CategorySlider />
+        <Gallery />
+        <TrendingGrid />
+      </main>
+      <Footer />
     </div>
   );
-}
-
-function Index() {
-  return <PlaceholderIndex />;
 }
