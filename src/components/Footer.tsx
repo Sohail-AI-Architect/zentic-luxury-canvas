@@ -1,4 +1,4 @@
-import { ArrowRight, Instagram, Twitter, Youtube } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -49,10 +49,10 @@ export default function Footer() {
                 <ArrowRight className="w-4 h-4" strokeWidth={1.25} />
               </button>
             </form>
-            <div className="flex items-center gap-4 mt-6">
-              <a href="#" aria-label="Instagram" className="hover:opacity-60"><Instagram className="w-4 h-4" strokeWidth={1.25} /></a>
-              <a href="#" aria-label="Twitter" className="hover:opacity-60"><Twitter className="w-4 h-4" strokeWidth={1.25} /></a>
-              <a href="#" aria-label="YouTube" className="hover:opacity-60"><Youtube className="w-4 h-4" strokeWidth={1.25} /></a>
+            <div className="flex items-center gap-5 mt-6 text-[10px] uppercase tracking-[0.3em]">
+              <a href="#" className="underline-link">Instagram</a>
+              <a href="#" className="underline-link">Pinterest</a>
+              <a href="#" className="underline-link">YouTube</a>
             </div>
           </div>
         </div>
