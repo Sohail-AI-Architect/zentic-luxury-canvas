@@ -2,6 +2,9 @@ node_modules
 dist
 .output
 .vinxi
-pnpm-lock.yaml
+.tanstack
+.wrangler
+backend
+public
 package-lock.json
-routeTree.gen.ts
+src/routeTree.gen.ts
