@@ -1,4 +1,4 @@
-# Zyentic — Considered Luxury, Quietly Made
+# Zyentic â€” Considered Luxury, Quietly Made
 
 Zyentic is a full-stack luxury fashion house storefront: an editorial React
 interface paired with a FastAPI and SQLite backend that handles JWT
@@ -46,30 +46,30 @@ origin to the backend's `CORS_ORIGINS`.
 
 ```text
 .
-├── .github/workflows/ci.yml        # 3 required CI jobs
-├── backend/
-│   ├── app/
-│   │   ├── main.py                 # FastAPI app factory, CORS, validation handler
-│   │   ├── config.py               # Settings and JWT secret policy
-│   │   ├── database.py             # SQLAlchemy engine/session wrapper
-│   │   ├── models.py               # User, Product, Inquiry, NewsletterSubscriber, Order
-│   │   ├── schemas.py              # Pydantic request/response contracts
-│   │   ├── security.py             # Password policy/hash and JWT helpers
-│   │   ├── dependencies.py         # Required and optional Bearer auth
-│   │   ├── seed.py                 # Deterministic 10-piece catalog seed
-│   │   └── routers/                # auth.py, catalog.py, engagement.py
-│   ├── tests/                      # pytest suite
-│   ├── requirements.txt
-│   ├── requirements-dev.txt
-│   └── .env.example                # Placeholders only
-├── public/                         # Favicon, manifest, robots.txt, OG image
-├── scripts/ci_hygiene.py           # Repository standards check
-└── src/
-    ├── components/                 # Shell, navbar, footer, drawers, modals
-    ├── context/                    # AuthContext, StoreContext
-    ├── lib/                        # API client, catalog data, validation, formatting
-    ├── routes/                     # /, /signin, /signup, root route
-    └── styles.css                  # Tailwind theme and base styles
+â”œâ”€â”€ .github/workflows/ci.yml        # 3 required CI jobs
+â”œâ”€â”€ backend/
+â”‚   â”œâ”€â”€ app/
+â”‚   â”‚   â”œâ”€â”€ main.py                 # FastAPI app factory, CORS, validation handler
+â”‚   â”‚   â”œâ”€â”€ config.py               # Settings and JWT secret policy
+â”‚   â”‚   â”œâ”€â”€ database.py             # SQLAlchemy engine/session wrapper
+â”‚   â”‚   â”œâ”€â”€ models.py               # User, Product, Inquiry, NewsletterSubscriber, Order
+â”‚   â”‚   â”œâ”€â”€ schemas.py              # Pydantic request/response contracts
+â”‚   â”‚   â”œâ”€â”€ security.py             # Password policy/hash and JWT helpers
+â”‚   â”‚   â”œâ”€â”€ dependencies.py         # Required and optional Bearer auth
+â”‚   â”‚   â”œâ”€â”€ seed.py                 # Deterministic 10-piece catalog seed
+â”‚   â”‚   â””â”€â”€ routers/                # auth.py, catalog.py, engagement.py
+â”‚   â”œâ”€â”€ tests/                      # pytest suite
+â”‚   â”œâ”€â”€ requirements.txt
+â”‚   â”œâ”€â”€ requirements-dev.txt
+â”‚   â””â”€â”€ .env.example                # Placeholders only
+â”œâ”€â”€ public/                         # Favicon, manifest, robots.txt, OG image
+â”œâ”€â”€ scripts/ci_hygiene.py           # Repository standards check
+â””â”€â”€ src/
+    â”œâ”€â”€ components/                 # Shell, navbar, footer, drawers, modals
+    â”œâ”€â”€ context/                    # AuthContext, StoreContext
+    â”œâ”€â”€ lib/                        # API client, catalog data, validation, formatting
+    â”œâ”€â”€ routes/                     # /, /signin, /signup, root route
+    â””â”€â”€ styles.css                  # Tailwind theme and base styles
 ```
 
 ## Quick start
@@ -141,26 +141,26 @@ per process; production mode refuses to start without a strong explicit key.
 
 ## Authentication flow
 
-1. **Sign up** — `/signup` validates full name, email, password strength
+1. **Sign up** â€” `/signup` validates full name, email, password strength
    (minimum 8 characters with at least one letter and one digit), and password
    confirmation inline. It calls `POST /api/auth/signup`. The backend
    normalizes the email, rejects duplicates with `409`, hashes the password
    with Argon2, stores the user, and returns a signed JWT plus a safe profile.
-2. **Sign in** — `/signin` calls `POST /api/auth/signin`. Invalid credentials
+2. **Sign in** â€” `/signin` calls `POST /api/auth/signin`. Invalid credentials
    return `401` with a generic message, while the backend still performs a
    dummy hash verification for unknown emails to reduce timing differences.
-3. **Session state** — `AuthContext` stores the JWT in `localStorage` under a
+3. **Session state** â€” `AuthContext` stores the JWT in `localStorage` under a
    versioned key and keeps the profile in memory. It never stores passwords.
-4. **Refresh restore** — on page load, `AuthContext` reads the stored token and
+4. **Refresh restore** â€” on page load, `AuthContext` reads the stored token and
    calls `GET /api/auth/me` with `Authorization: Bearer <token>`. A valid token
    restores the signed-in header; a missing, invalid, or expired token clears
    storage and returns the visitor to the anonymous state.
-5. **Header behavior** — when signed out, the header shows **Sign In** (and a
+5. **Header behavior** â€” when signed out, the header shows **Sign In** (and a
    Sign In icon on narrow screens). When signed in, it shows the user's
    initials in an avatar plus their first name; the account menu exposes their
    full name, email, and **Sign Out**. Signing out clears the local token and
    in-memory profile.
-6. **Optional linking** — inquiries, newsletter subscriptions, and orders
+6. **Optional linking** â€” inquiries, newsletter subscriptions, and orders
    accept an optional Bearer token. Anonymous requests are accepted; a present
    but invalid Authorization header returns `401`. Authenticated submissions
    store `user_id` so orders are linked to the account.
@@ -234,14 +234,14 @@ images and keeps a local fallback catalog for resilience.
 | POST   | `/api/inquiries`  | Public/optional | `201` inquiry received                     | `400` validation, `401` invalid present token                          |
 | POST   | `/api/orders`     | Public/optional | `201` order pending                        | `400` empty/unknown items or totals limit, `401` invalid present token |
 
-- **Newsletter** — request `{"email": "reader@example.com"}`. Response includes
+- **Newsletter** â€” request `{"email": "reader@example.com"}`. Response includes
   `id`, `email`, and `status` (`subscribed` or `already_subscribed`). Email
   matching is case-insensitive.
-- **Inquiries** — request `name` (2–100 chars), `email`, and `message`
-  (10–2000 chars). Response includes `id`, optional `user_id`, normalized
+- **Inquiries** â€” request `name` (2â€“100 chars), `email`, and `message`
+  (10â€“2000 chars). Response includes `id`, optional `user_id`, normalized
   fields, `status: "received"`, and `created_at`.
-- **Orders** — request `customer_name`, `customer_email`, `shipping_address`
-  (8–500 chars), and a non-empty `items` array of
+- **Orders** â€” request `customer_name`, `customer_email`, `shipping_address`
+  (8â€“500 chars), and a non-empty `items` array of
   `{"product_id": <int>, "quantity": <1-99>}`. Duplicate product IDs are
   merged, each product must exist, and the total is computed on the server from
   catalog prices. Response includes `id`, optional `user_id`, customer fields,
@@ -250,24 +250,24 @@ images and keeps a local fallback catalog for resilience.
 
 ## Storefront behavior
 
-- **Navigation and search** — category links in the header, category cards,
+- **Navigation and search** â€” category links in the header, category cards,
   and footer jump to the collection and apply filters. The header search filters
   the catalog live and scrolls to the collection on submit.
-- **Filtering** — the collection shows category tabs for All plus all seven
+- **Filtering** â€” the collection shows category tabs for All plus all seven
   categories, a live result count, an empty state with Clear filters, and a
   View all pieces reset.
-- **Bag** — add from product cards or the wishlist, adjust quantities, remove
+- **Bag** â€” add from product cards or the wishlist, adjust quantities, remove
   items, review subtotal, then check out with validated contact and shipping
   details. Orders are persisted through `POST /api/orders` and linked to the
   signed-in user when available.
-- **Wishlist** — heart buttons toggle saved pieces; the wishlist drawer lists
+- **Wishlist** â€” heart buttons toggle saved pieces; the wishlist drawer lists
   saved items and can move them into the bag.
-- **Footer** — newsletter form posts to `/api/newsletter`, "Write to the
+- **Footer** â€” newsletter form posts to `/api/newsletter`, "Write to the
   atelier" opens the inquiry modal posting to `/api/inquiries`, and Privacy,
   Terms, and Cookies open inline legal dialogs instead of dead links.
-- **Persistence** — cart and wishlist are stored in `localStorage`; catalog
+- **Persistence** â€” cart and wishlist are stored in `localStorage`; catalog
   loading falls back to bundled product data if the API is unavailable.
-- **Accessibility** — skip link, semantic landmarks, labeled forms, visible
+- **Accessibility** â€” skip link, semantic landmarks, labeled forms, visible
   focus styles, `aria-expanded`/`aria-pressed` states, Escape-closable dialogs
   with focus restoration, reduced-motion support, and horizontal overflow
   clipping.
@@ -298,14 +298,14 @@ user linking, and order pricing/linking errors.
 Continuous integration runs on pushes and pull requests to `main` with exactly
 three jobs:
 
-1. **Repository hygiene** — runs `python scripts/ci_hygiene.py` to verify
+1. **Repository hygiene** â€” runs `python scripts/ci_hygiene.py` to verify
    required files, absence of forbidden lockfiles/boilerplate, UTF-8 without
    BOM, LF endings, trailing newlines, no conflict markers, placeholder-only
    env examples, docs/CI invariants, and secret-like patterns (failures report
    locations only, never values).
-2. **Frontend checks** — `npm ci`, `npm run lint`, `npm run typecheck`,
+2. **Frontend checks** â€” `npm ci`, `npm run lint`, `npm run typecheck`,
    `npm run build`.
-3. **Backend tests** — installs `backend/requirements-dev.txt` and runs
+3. **Backend tests** â€” installs `backend/requirements-dev.txt` and runs
    `pytest` in `backend/`.
 
 ## Security notes
