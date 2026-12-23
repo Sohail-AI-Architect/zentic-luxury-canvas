@@ -2,8 +2,9 @@ import { Link, createRouter, useRouter } from "@tanstack/react-router";
 
 import { routeTree } from "./routeTree.gen";
 
-function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function DefaultErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
+  const message = error instanceof Error ? error.message : "An unexpected error occurred.";
 
   return (
     <main
@@ -18,9 +19,9 @@ function DefaultErrorComponent({ error, reset }: { error: Error; reset: () => vo
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           An unexpected error occurred. Please try again, or return to the maison.
         </p>
-        {import.meta.env.DEV && error.message && (
+        {import.meta.env.DEV && message && (
           <pre className="mt-4 max-h-40 overflow-auto border border-foreground/20 p-3 text-left font-mono text-xs text-destructive">
-            {error.message}
+            {message}
           </pre>
         )}
         <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
